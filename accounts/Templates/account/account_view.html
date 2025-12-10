@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой профиль</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+            <!-- Заголовок профиля -->
+            <div class="bg-gradient-to-r from-[#70C2D3] to-[#5aa9bb] p-8 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        {% if profile.avatar %}
+                            <img src="{{ profile.avatar.url }}"
+                                 alt="Аватар"
+                                 class="w-24 h-24 rounded-full border-4 border-white">
+                        {% else %}
+                            <div class="w-24 h-24 rounded-full bg-white/20 border-4 border-white flex items-center justify-center">
+                                <span class="text-2xl">{{ profile.user.username|first|upper }}</span>
+                            </div>
+                        {% endif %}
+                        <div>
+                            <h1 class="text-3xl font-bold">{{ profile.full_name }}</h1>
+                            <p class="text-white/80">@{{ profile.user.username }}</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'edit_profile' %}"
+                       class="px-6 py-2 bg-white text-[#70C2D3] rounded-full font-medium hover:bg-gray-100 transition">
+                        Редактировать
+                    </a>
+                </div>
+            </div>
+
+            <!-- Информация профиля -->
+            <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Личная информация -->
+                <div class="space-y-6">
+                    <h2 class="text-xl font-bold text-gray-800 border-b pb-2">Личная информация</h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Email</p>
+                            <p class="font-medium">{{ profile.user.email }}</p>
+                        </div>
+
+                        {% if profile.phone %}
+                        <div>
+                            <p class="text-sm text-gray-500">Телефон</p>
+                            <p class="font-medium">{{ profile.phone }}</p>
+                        </div>
+                        {% endif %}
+
+                        {% if profile.city %}
+                        <div>
+                            <p class="text-sm text-gray-500">Город</p>
+                            <p class="font-medium">{{ profile.city }}</p>
+                        </div>
+                        {% endif %}
+
+                        <div>
+                            <p class="text-sm text-gray-500">Дата регистрации</p>
+                            <p class="font-medium">{{ profile.user.date_joined|date:"d.m.Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- О себе -->
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">О себе</h2>
+                    {% if profile.bio %}
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-gray-700 whitespace-pre-line">{{ profile.bio }}</p>
+                        </div>
+                    {% else %}
+                        <p class="text-gray-500 italic">Пользователь еще не добавил информацию о себе</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="border-t p-6 bg-gray-50">
+                <div class="flex justify-center space-x-4">
+                    <a href="/" class="px-6 py-2 bg-[#70C2D3] text-white rounded-full hover:bg-[#5aa9bb] transition">
+                        На главную
+                    </a>
+                    <a href="{% url 'account_change_password' %}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition">
+                        Сменить пароль
+                    </a>
+                    <a href="{% url 'account_logout' %}" class="px-6 py-2 bg-red-100 text-red-600 rounded-full hover:bg-red-200 transition">
+                        Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

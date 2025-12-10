@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Выход - SmartHire IT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --primary-dark: #0a0a0a;
+            --primary-gray: #262626;
+            --accent-red: #ef4444;
+            --light-red: #fca5a5;
+            --dark-red: #991b1b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #f5f5f5;
+        }
+
+        .logout-container {
+            background: rgba(38, 38, 38, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            box-shadow:
+                0 20px 60px rgba(220, 38, 38, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-logout:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-cancel {
+            background: rgba(38, 38, 38, 0.5);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-cancel:hover {
+            background: rgba(38, 38, 38, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .link-red {
+            color: #fca5a5;
+        }
+        .link-red:hover {
+            color: #ef4444;
+            text-decoration: underline;
+        }
+
+        .stat-badge {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15) 0%, rgba(153, 27, 27, 0.15) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .pulse-red {
+            animation: pulse-red 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="logout-container flex flex-col items-center justify-center w-full max-w-[480px] p-10 mx-auto rounded-2xl">
+        <!-- Брендинг SmartHire IT -->
+        <div class="flex flex-col items-center justify-center mb-8">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center pulse-red">
+                    <span class="text-white font-bold text-2xl">SH</span>
+                </div>
+                <div class="text-center">
+                    <h1 class="text-3xl font-bold">
+                        <span class="brand-logo">SmartHire</span>
+                        <span class="text-white"> IT</span>
+                    </h1>
+                    <p class="text-sm text-red-300/70 mt-1">Веб-платформа IT рекрутинга</p>
+                </div>
+            </div>
+
+            <!-- Статистика SmartHire -->
+            <div class="flex items-center justify-center gap-4 mt-4">
+                <div class="stat-badge px-3 py-1 rounded-full text-xs">
+                    <span class="text-red-400 font-bold">2,345</span>
+                    <span class="text-red-300/70 ml-1">Пользователей</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Иконка выхода -->
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-red-900/30 to-red-800/20 flex items-center justify-center mb-6 border border-red-900/30">
+            <svg class="w-10 h-10 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+        </div>
+
+        <h2 class="text-[28px] font-bold text-white mb-2">Выход из аккаунта</h2>
+        <p class="text-red-200/70 text-center mb-2">Вы уверены, что хотите выйти?</p>
+
+        <!-- Предупреждение -->
+        <div class="w-full mb-6 p-4 rounded-xl bg-gradient-to-r from-red-900/20 to-red-900/10 border border-red-700/30">
+            <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.771-.833-2.542 0L4.205 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+                <div>
+                    <p class="text-red-300 text-sm">
+                        После выхода доступ к личным данным и настройкам будет ограничен.
+                    </p>
+                    <p class="text-red-300/70 text-xs mt-1">
+                        Вы всегда сможете вернуться, используя свой логин и пароль.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <form method="post" action="{% url 'account_logout' %}" class="flex flex-col items-center justify-center gap-4 w-full">
+            {% csrf_token %}
+
+            {% if redirect_field_value %}
+                <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+            {% endif %}
+
+            <button type="submit"
+                    class="btn-logout p-4 w-full rounded-xl text-white font-semibold text-base transition duration-300">
+                <span class="flex items-center justify-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    Да, выйти из аккаунта
+                </span>
+            </button>
+
+            <a href="{% url 'Home' %}"
+               class="btn-cancel p-4 w-full rounded-xl text-red-300 font-semibold text-base text-center no-underline transition duration-300">
+                <span class="flex items-center justify-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                    Отмена, остаться в системе
+                </span>
+            </a>
+        </form>
+
+        <!-- Разделитель -->
+        <div class="relative flex items-center w-full my-6">
+            <div class="flex-grow border-t border-red-900/30"></div>
+            <span class="flex-shrink mx-4 text-red-300/50 text-xs">или</span>
+            <div class="flex-grow border-t border-red-900/30"></div>
+        </div>
+
+        <!-- Ссылки и информация -->
+        <div class="links flex flex-col justify-center items-center gap-4 w-full">
+            <p class="text-red-300 text-sm text-center">
+                Вы также можете
+                <a href="{% url 'account_login' %}" class="link-red font-semibold">
+                    войти под другим аккаунтом
+                </a>
+            </p>
+
+            <!-- Быстрая навигация -->
+            <div class="flex flex-wrap justify-center gap-4 mt-2">
+                <a href="{% url 'vacancies:vacancy_list' %}"
+                   class="text-xs text-red-300/70 hover:text-red-300 transition flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-800/30">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Вакансии
+                </a>
+                <a href="{% url 'vacancies:resume_list' %}"
+                   class="text-xs text-red-300/70 hover:text-red-300 transition flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-800/30">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    Резюме
+                </a>
+                <a href="{% url 'Home' %}"
+                   class="text-xs text-red-300/70 hover:text-red-300 transition flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-800/30">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Главная
+                </a>
+            </div>
+
+            <!-- Информация о платформе -->
+            <div class="mt-4 p-4 rounded-xl bg-red-950/20 border border-red-900/30 w-full">
+                <p class="text-red-300/70 text-xs text-center">
+                    SmartHire IT — крупнейшая IT-рекрутинговая платформа с
+                    <span class="text-red-300 font-medium">2,345 пользователями</span> и
+                    <span class="text-red-300 font-medium">520 компаниями</span>
+                </p>
+                <p class="text-red-300/60 text-xs text-center mt-2">
+                    Ваш профиль хранится в безопасности до следующего входа
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фоновые элементы -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-red-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-red-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Всплывающее подтверждение -->
+    <div id="logoutConfirm" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="logout-container rounded-2xl p-8 max-w-sm">
+            <div class="flex items-center justify-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-white text-center mb-4">Подтверждение выхода</h3>
+            <p class="text-red-300/80 text-center mb-6">
+                Вы уверены, что хотите выйти из своего аккаунта?
+            </p>
+
+            <div class="flex gap-4">
+                <button onclick="confirmLogout()"
+                        class="flex-1 btn-logout p-3 rounded-xl text-white font-medium text-sm">
+                    Да, выйти
+                </button>
+                <button onclick="hideConfirm()"
+                        class="flex-1 btn-cancel p-3 rounded-xl text-red-300 font-medium text-sm">
+                    Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Перехват формы для показа подтверждения
+            const form = document.querySelector('form');
+            const logoutButton = form.querySelector('button[type="submit"]');
+
+            logoutButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                showConfirm();
+            });
+
+            // Анимация кнопок
+            const buttons = document.querySelectorAll('button, a[href]');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Анимация пульсации логотипа
+            const logo = document.querySelector('.pulse-red');
+            setInterval(() => {
+                logo.classList.toggle('pulse-red');
+                setTimeout(() => logo.classList.toggle('pulse-red'), 100);
+            }, 4000);
+        });
+
+        function showConfirm() {
+            const confirmModal = document.getElementById('logoutConfirm');
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+            setTimeout(() => {
+                confirmModal.style.opacity = '1';
+            }, 10);
+        }
+
+        function hideConfirm() {
+            const confirmModal = document.getElementById('logoutConfirm');
+            confirmModal.style.opacity = '0';
+            setTimeout(() => {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            }, 300);
+        }
+
+        function confirmLogout() {
+            const form = document.querySelector('form');
+            form.submit();
+        }
+    </script>
+
+    <style>
+        #logoutConfirm {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #logoutConfirm.flex {
+            opacity: 1;
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(38, 38, 38, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+    </style>
+</body>
+</html>

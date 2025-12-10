@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&display=swap');
+
+body {
+    font-family: "Geologica", sans-serif;
+    font-weight: 800;
+    color: black;
+}
+/* ====== Плавное появление ====== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.7s ease;
+}
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ====== Свечение карточки ====== */
+.danger-card:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+    border-color: rgba(255, 0, 0, 0.7);
+}
+
+/* ====== Свечение красных кнопок ====== */
+.btn-danger:hover {
+    box-shadow: 0 0 15px rgba(255,0,0,0.7);
+}
+
+/* ====== Свечение иконок ====== */
+.icon-glow {
+    filter: drop-shadow(0 0 10px rgba(255,0,0,0.8));
+}

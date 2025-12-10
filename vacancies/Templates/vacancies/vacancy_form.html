@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if form.instance.pk %}Редактирование{% else %}Создание{% endif %} вакансии - SmartHire IT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --primary-dark: #0a0a0a;
+            --primary-gray: #262626;
+            --accent-red: #ef4444;
+            --light-red: #fca5a5;
+            --dark-red: #991b1b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: #f5f5f5;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 15, 15, 0.7);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            color: #f5f5f5;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+            background: rgba(15, 15, 15, 0.9);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 15, 15, 0.7);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            color: #f5f5f5;
+            resize: vertical;
+            min-height: 180px;
+            transition: all 0.3s ease;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+            background: rgba(15, 15, 15, 0.9);
+        }
+
+        .glass-card {
+            background: rgba(38, 38, 38, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(38, 38, 38, 0.5);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(220, 38, 38, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+        }
+
+        .text-gradient-red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="glass-card border-b border-red-900/30">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Логотип SmartHire IT -->
+                <a href="{% url 'Home' %}" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">SH</span>
+                        </div>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-red-500/20 to-transparent rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-white">SmartHire</span>
+                        <span class="text-xs text-red-400">IT Recruiting</span>
+                    </div>
+                </a>
+
+                <!-- Ссылка назад -->
+                <a href="{% url 'vacancies:vacancy_list' %}"
+                   class="flex items-center gap-2 text-red-300 hover:text-white transition-colors group">
+                    <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Назад к вакансиям
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Основная карточка формы -->
+        <div class="glass-card rounded-2xl p-8 mb-8">
+            <!-- Заголовок -->
+            <div class="mb-10">
+                <h1 class="text-3xl font-bold text-white mb-3">
+                    {% if form.instance.pk %}
+                        <span class="text-gradient-red">Редактирование</span> вакансии
+                    {% else %}
+                        <span class="text-gradient-red">Создание</span> новой вакансии
+                    {% endif %}
+                </h1>
+                <p class="text-red-300/70">
+                    {% if form.instance.pk %}
+                        Обновите информацию о вакансии
+                    {% else %}
+                        Заполните форму для публикации новой вакансии на SmartHire IT
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Сообщения -->
+            {% if messages %}
+                <div class="mb-8">
+                    {% for message in messages %}
+                        <div class="p-4 rounded-xl {% if message.tags == 'error' %}bg-red-900/30 text-red-300 border border-red-700/30{% else %}bg-green-900/30 text-green-300 border border-green-700/30{% endif %}">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                {{ message }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Форма -->
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="space-y-8">
+                    <!-- Должность -->
+                    <div>
+                        <label class="block text-sm font-medium text-red-300 mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Должность *
+                        </label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <p class="text-red-400 text-sm mt-2 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                {{ form.title.errors.0 }}
+                            </p>
+                        {% endif %}
+                        <p class="text-red-300/60 text-xs mt-2">
+                            Например: Middle Python Developer, Frontend Engineer, DevOps Specialist
+                        </p>
+                    </div>
+
+                    <!-- Описание -->
+                    <div>
+                        <label class="block text-sm font-medium text-red-300 mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            Описание вакансии *
+                        </label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <p class="text-red-400 text-sm mt-2 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                {{ form.description.errors.0 }}
+                            </p>
+                        {% endif %}
+                        <div class="flex items-center gap-4 mt-2">
+                            <span class="text-xs text-red-300/60">Расскажите о задачах, требованиях и условиях работы</span>
+                            <span class="text-xs text-red-300/40">Рекомендуется: 300-500 слов</span>
+                        </div>
+                    </div>
+
+                    <!-- Грид: Зарплата и Город -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Зарплата -->
+                        <div>
+                            <label class="block text-sm font-medium text-red-300 mb-3 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Зарплата
+                            </label>
+                            {{ form.salary }}
+                            {% if form.salary.errors %}
+                                <p class="text-red-400 text-sm mt-2">{{ form.salary.errors.0 }}</p>
+                            {% endif %}
+                            <p class="text-red-300/60 text-xs mt-2">
+                                Укажите сумму в тенге или вилку зарплат (например: 300000-500000 ₸)
+                            </p>
+                        </div>
+
+                        <!-- Город -->
+                        <div>
+                            <label class="block text-sm font-medium text-red-300 mb-3 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Город *
+                            </label>
+                            {{ form.city }}
+                            {% if form.city.errors %}
+                                <p class="text-red-400 text-sm mt-2">{{ form.city.errors.0 }}</p>
+                            {% endif %}
+                            <p class="text-red-300/60 text-xs mt-2">
+                                Например: Алматы, Нур-Султан, Шымкент, или "Удалённо"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Опыт -->
+                    <div>
+                        <label class="block text-sm font-medium text-red-300 mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Требуемый опыт
+                        </label>
+                        {{ form.experience }}
+                        {% if form.experience.errors %}
+                            <p class="text-red-400 text-sm mt-2">{{ form.experience.errors.0 }}</p>
+                        {% endif %}
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="px-3 py-1 text-xs bg-red-900/30 text-red-300 rounded-full border border-red-700/30">Без опыта</span>
+                            <span class="px-3 py-1 text-xs bg-red-900/30 text-red-300 rounded-full border border-red-700/30">1-3 года</span>
+                            <span class="px-3 py-1 text-xs bg-red-900/30 text-red-300 rounded-full border border-red-700/30">3-5 лет</span>
+                            <span class="px-3 py-1 text-xs bg-red-900/30 text-red-300 rounded-full border border-red-700/30">5+ лет</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-10 border-t border-red-900/30">
+                    <a href="{% url 'vacancies:vacancy_list' %}"
+                       class="btn-secondary rounded-full px-8 py-3 font-medium w-full sm:w-auto text-center">
+                        <span class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                            Отмена
+                        </span>
+                    </a>
+
+                    <button type="submit"
+                            class="btn-primary rounded-full px-10 py-3 font-semibold w-full sm:w-auto">
+                        <span class="flex items-center justify-center gap-2">
+                            {% if form.instance.pk %}
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Сохранить изменения
+                            {% else %}
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Опубликовать вакансию
+                            {% endif %}
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Панель советов -->
+        <div class="glass-card rounded-2xl p-8 border border-red-900/30">
+            <div class="flex items-start gap-4 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-600/20 to-red-800/20 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-2 text-lg">💡 Советы по созданию эффективной вакансии</h3>
+                    <p class="text-red-300/70 mb-4">
+                        Следуйте этим рекомендациям, чтобы привлечь лучших кандидатов на SmartHire IT:
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-red-900/10 p-4 rounded-xl border border-red-900/20">
+                    <div class="flex items-start gap-2 mb-2">
+                        <div class="w-6 h-6 rounded bg-red-900/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-red-400 text-xs font-bold">1</span>
+                        </div>
+                        <p class="text-red-300 text-sm">Будьте конкретны в описании должности и требований</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-900/10 p-4 rounded-xl border border-red-900/20">
+                    <div class="flex items-start gap-2 mb-2">
+                        <div class="w-6 h-6 rounded bg-red-900/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-red-400 text-xs font-bold">2</span>
+                        </div>
+                        <p class="text-red-300 text-sm">Укажите реальные задачи, которые будет выполнять сотрудник</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-900/10 p-4 rounded-xl border border-red-900/20">
+                    <div class="flex items-start gap-2 mb-2">
+                        <div class="w-6 h-6 rounded bg-red-900/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-red-400 text-xs font-bold">3</span>
+                        </div>
+                        <p class="text-red-300 text-sm">Укажите зарплату или вилку — это повышает отклики на 70%</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-900/10 p-4 rounded-xl border border-red-900/20">
+                    <div class="flex items-start gap-2 mb-2">
+                        <div class="w-6 h-6 rounded bg-red-900/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-red-400 text-xs font-bold">4</span>
+                        </div>
+                        <p class="text-red-300 text-sm">Опишите условия работы, льготы и возможности роста</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-900/10 p-4 rounded-xl border border-red-900/20 md:col-span-2">
+                    <div class="flex items-start gap-2 mb-2">
+                        <div class="w-6 h-6 rounded bg-red-900/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-red-400 text-xs font-bold">5</span>
+                        </div>
+                        <p class="text-red-300 text-sm">Используйте SmartHire IT — 2,345 IT-специалистов уже ждут ваших предложений!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Фоновые элементы -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-red-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-red-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Добавляем классы к полям формы
+            const titleInput = document.querySelector('#id_title');
+            const descriptionInput = document.querySelector('#id_description');
+            const salaryInput = document.querySelector('#id_salary');
+            const cityInput = document.querySelector('#id_city');
+            const experienceInput = document.querySelector('#id_experience');
+
+            if (titleInput) titleInput.className = 'form-input';
+            if (descriptionInput) descriptionInput.className = 'form-textarea';
+            if (salaryInput) salaryInput.className = 'form-input';
+            if (cityInput) cityInput.className = 'form-input';
+            if (experienceInput) experienceInput.className = 'form-input';
+
+            // Анимация фокуса для полей ввода
+            const inputs = document.querySelectorAll('.form-input, .form-textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('relative');
+                    const glow = document.createElement('div');
+                    glow.className = 'absolute -inset-1 bg-gradient-to-r from-red-500/10 to-transparent rounded-xl blur opacity-0';
+                    this.parentElement.appendChild(glow);
+                    setTimeout(() => {
+                        glow.style.opacity = '1';
+                    }, 10);
+                });
+
+                input.addEventListener('blur', function() {
+                    const glow = this.parentElement.querySelector('.bg-gradient-to-r');
+                    if (glow) {
+                        glow.style.opacity = '0';
+                        setTimeout(() => glow.remove(), 300);
+                    }
+                });
+            });
+
+            // Анимация кнопок
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Подсчет символов в описании
+            const textarea = document.querySelector('.form-textarea');
+            if (textarea) {
+                const counter = document.createElement('div');
+                counter.className = 'text-xs text-red-300/60 mt-2 text-right';
+                counter.innerHTML = `<span id="charCount">0</span> символов`;
+
+                textarea.parentElement.appendChild(counter);
+
+                textarea.addEventListener('input', function() {
+                    document.getElementById('charCount').textContent = this.value.length;
+                });
+
+                // Инициализация счетчика
+                document.getElementById('charCount').textContent = textarea.value.length;
+            }
+        });
+    </script>
+</body>
+</html>

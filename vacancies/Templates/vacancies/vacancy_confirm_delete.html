@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление вакансии - SmartHire IT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="{% static 'images/miniLogo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --primary-dark: #0a0a0a;
+            --primary-gray: #262626;
+            --accent-red: #ef4444;
+            --light-red: #fca5a5;
+            --dark-red: #991b1b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: #f5f5f5;
+        }
+
+        .glass-card {
+            background: rgba(38, 38, 38, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.15);
+        }
+
+        .text-gradient-red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(38, 38, 38, 0.5);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(220, 38, 38, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+        }
+
+        .pulse-red {
+            animation: pulse-red 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 20px 10px rgba(220, 38, 38, 0);
+            }
+        }
+
+        .warning-card {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(153, 27, 27, 0.1) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main Page Code -->
+    <main class="py-24 px-4">
+        <div class="container mx-auto max-w-2xl">
+            <!-- Карточка подтверждения удаления -->
+            <div class="glass-card rounded-2xl p-8 border border-red-900/30">
+                <!-- Иконка предупреждения -->
+                <div class="flex justify-center mb-8">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-red-900/20 to-red-800/20 flex items-center justify-center pulse-red border border-red-700/30">
+                        <svg class="w-14 h-14 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Заголовок -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-white mb-3">
+                        <span class="text-gradient-red">Удаление</span> вакансии
+                    </h1>
+                    <p class="text-red-300/70">Подтвердите удаление вакансии с платформы SmartHire IT</p>
+                </div>
+
+                <!-- Информация о вакансии -->
+                <div class="warning-card rounded-xl p-6 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-600/20 to-red-800/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-xl text-white mb-3">{{ vacancy.title }}</h2>
+                            <div class="space-y-3">
+                                {% if vacancy.city %}
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                    <span class="text-red-300">{{ vacancy.city }}</span>
+                                </div>
+                                {% endif %}
+
+                                {% if vacancy.salary %}
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span class="text-red-300 font-medium">{{ vacancy.salary }} ₸</span>
+                                </div>
+                                {% endif %}
+
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span class="text-red-300">Создана: {{ vacancy.created_at|date:"d.m.Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Предупреждение -->
+                <div class="bg-gradient-to-r from-red-900/20 to-red-800/10 border border-red-700/30 rounded-xl p-6 mb-10">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-red-900/30 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.771-.833-2.542 0L4.205 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-red-300 text-lg mb-3">Критическое предупреждение!</h3>
+                            <div class="space-y-2 text-red-200/80">
+                                <p>Вы собираетесь удалить вакансию <strong class="text-white">"{{ vacancy.title }}"</strong>.</p>
+                                <p>Это действие <strong class="text-red-300">нельзя отменить</strong>. Все данные, связанные с этой вакансией, будут удалены навсегда.</p>
+                                <p class="text-sm text-red-300/70 mt-4">Подумайте дважды перед подтверждением.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Форма удаления -->
+                <form method="post" id="deleteForm">
+                    {% csrf_token %}
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-6">
+                        <!-- Кнопка отмены -->
+                        <a href="{% url 'vacancies:vacancy_detail' pk=vacancy.pk %}"
+                           class="btn-secondary rounded-full px-8 py-4 font-medium text-center">
+                            <span class="flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                                </svg>
+                                Вернуться к вакансии
+                            </span>
+                        </a>
+
+                        <!-- Кнопка подтверждения удаления -->
+                        <button type="submit"
+                                class="btn-danger rounded-full px-8 py-4 font-semibold"
+                                id="deleteButton">
+                            <span class="flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                                Да, удалить вакансию
+                            </span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Дополнительная информация -->
+                <div class="mt-12 pt-8 border-t border-red-900/30">
+                    <h4 class="font-bold text-white mb-4 flex items-center gap-3">
+                        <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Что произойдет после удаления:
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-red-950/20 p-4 rounded-xl border border-red-900/30">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                <span class="text-sm font-medium text-red-300">Исчезнет из списка</span>
+                            </div>
+                            <p class="text-xs text-red-300/70">Вакансия пропадет из общего каталога</p>
+                        </div>
+
+                        <div class="bg-red-950/20 p-4 rounded-xl border border-red-900/30">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-red-300">Удалятся отклики</span>
+                            </div>
+                            <p class="text-xs text-red-300/70">Все отклики на эту вакансию будут удалены</p>
+                        </div>
+
+                        <div class="bg-red-950/20 p-4 rounded-xl border border-red-900/30">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-red-300">Невозможно восстановить</span>
+                            </div>
+                            <p class="text-xs text-red-300/70">Данные будут удалены навсегда</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Альтернатива -->
+                <div class="mt-8 p-4 rounded-xl bg-gray-900/20 border border-gray-800/30">
+                    <p class="text-center text-red-300/70">
+                        Если вы сомневаетесь, лучше
+                        <a href="{% url 'vacancies:vacancy_edit' pk=vacancy.pk %}"
+                           class="text-red-400 hover:text-red-300 font-medium underline">
+                            отредактировать вакансию
+                        </a>
+                         вместо удаления
+                    </p>
+                </div>
+            </div>
+
+            <!-- Статистика SmartHire -->
+            <div class="mt-8 glass-card rounded-2xl p-6 border border-red-900/30">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-xs">SH</span>
+                    </div>
+                    <h5 class="text-lg font-bold text-white">SmartHire IT Статистика</h5>
+                </div>
+                <div class="flex justify-center gap-8">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-500 mb-1">2,345</div>
+                        <div class="text-xs text-red-300/70">Пользователей</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-500 mb-1">1,340</div>
+                        <div class="text-xs text-red-300/70">Вакансий</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-500 mb-1">520</div>
+                        <div class="text-xs text-red-300/70">Компаний</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-card border-t border-red-900/30 mt-8 mx-4">
+        <div class="w-full mx-auto max-w-screen-xl p-6 md:flex md:items-center md:justify-between">
+            <span class="text-sm text-red-300/70">© 2023 <a href="{% url 'Home' %}" class="text-red-400 hover:text-white transition">SmartHire IT</a></span>
+            <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-red-300/70 sm:mt-0">
+                <li>
+                    <a href="#" class="hover:text-red-400 transition me-4 md:me-6">Mail: SmartHireIT@gmail.com</a>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-red-400 transition">Phone: +7 (708) 108-11-01</a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Модальное окно подтверждения -->
+    <div id="confirmModal" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card rounded-2xl p-8 max-w-md w-full border border-red-700/30">
+            <div class="flex justify-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white text-center mb-4">Окончательное подтверждение</h3>
+            <p class="text-red-300/80 text-center mb-2">
+                Вы уверены, что хотите удалить вакансию
+            </p>
+            <p class="text-white font-bold text-center mb-6">"{{ vacancy.title }}"?</p>
+
+            <div class="flex gap-4">
+                <button onclick="hideConfirmModal()"
+                        class="flex-1 btn-secondary py-3 rounded-xl text-red-300 font-medium">
+                    Отмена
+                </button>
+                <button onclick="submitDeleteForm()"
+                        class="flex-1 btn-danger py-3 rounded-xl text-white font-medium">
+                    Удалить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let formSubmitted = false;
+            const form = document.getElementById('deleteForm');
+            const deleteButton = document.getElementById('deleteButton');
+
+            // Перехват отправки формы для показа модального окна
+            deleteButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                showConfirmModal();
+            });
+
+            // Отслеживаем отправку формы
+            form.addEventListener('submit', function() {
+                formSubmitted = true;
+            });
+
+            // Предупреждение при закрытии/перезагрузке страницы
+            window.addEventListener('beforeunload', function(e) {
+                if (!formSubmitted) {
+                    const message = 'Вы уверены, что хотите покинуть страницу? Изменения не будут сохранены.';
+                    e.returnValue = message;
+                    return message;
+                }
+            });
+
+            // Анимация кнопок
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Анимация пульсации
+            const pulseElement = document.querySelector('.pulse-red');
+            setInterval(() => {
+                pulseElement.classList.toggle('pulse-red');
+                setTimeout(() => pulseElement.classList.toggle('pulse-red'), 100);
+            }, 4000);
+        });
+
+        function showConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.transition = 'opacity 0.3s ease';
+                modal.style.opacity = '1';
+            }, 10);
+        }
+
+        function hideConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitDeleteForm() {
+            const form = document.getElementById('deleteForm');
+            form.submit();
+        }
+    </script>
+</body>
+</html>
